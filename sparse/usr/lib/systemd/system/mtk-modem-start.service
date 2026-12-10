@@ -1,13 +1,15 @@
 [Unit]
 Description=Let ccci_mdinit start the MTK modem
 # ccci_mdinit waits for vold.decrypt before it boots the modem and starts
-# mtkrild. On Android vold sets it once /data is up; there is no vold here.
+# mtkrild, and for ro.crypto.state (set by Android init's mount_all, which
+# droid-hal skips). There is no vold here, so set both.
 After=droid-hal-init.service
 Before=ofono.service
 Conflicts=shutdown.target
 
 [Service]
 Type=oneshot
+ExecStart=/usr/bin/setprop ro.crypto.state unencrypted
 ExecStart=/usr/bin/setprop vold.decrypt trigger_restart_framework
 
 [Install]
