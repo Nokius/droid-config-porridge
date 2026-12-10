@@ -1,0 +1,14 @@
+[Unit]
+Description=Patched libmedia.so for droidmedia video recording (OMX input metadata)
+RequiresMountsFor=/system
+Before=droid-hal-init.service
+ConditionPathExists=/usr/libexec/droid-hybris/system/lib/libmedia.so
+
+[Mount]
+What=/usr/libexec/droid-hybris/system/lib/libmedia.so
+Where=/system/lib/libmedia.so
+Type=none
+Options=bind,ro
+
+[Install]
+WantedBy=local-fs.target

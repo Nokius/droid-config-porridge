@@ -1,0 +1,14 @@
+[Unit]
+Description=Patched libstagefright_omx.so for droidmedia video recording (OMX input metadata)
+RequiresMountsFor=/system
+Before=droid-hal-init.service
+ConditionPathExists=/usr/libexec/droid-hybris/system/lib/libstagefright_omx.so
+
+[Mount]
+What=/usr/libexec/droid-hybris/system/lib/libstagefright_omx.so
+Where=/system/lib/libstagefright_omx.so
+Type=none
+Options=bind,ro
+
+[Install]
+WantedBy=local-fs.target
