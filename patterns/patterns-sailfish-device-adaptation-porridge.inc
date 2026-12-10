@@ -68,6 +68,9 @@ Requires: jolla-devicelock-daemon-encsfa
 # Enable home encryption
 #Requires: sailfish-device-encryption
 
+# Compressed swap in RAM (1 GB device)
+Requires: zram
+
 # For GPS
 Requires: geoclue-provider-hybris
 
