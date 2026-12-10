@@ -1,0 +1,3 @@
+# The MTK audio HAL ignores stream set_volume, so let PulseAudio apply
+# volume in software.
+load-module module-droid-card rate=48000 quirks=+no_hw_volume
