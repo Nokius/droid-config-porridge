@@ -8,6 +8,9 @@
 # Community HW adaptations need this
 %define community_adaptation 1
 
+# Own /etc/ofono/ril_subscription.conf (MTK RIL)
+Provides: ofono-configs
+
 # 5" 720p (~294 ppi)
 %define pixel_ratio 1.25
 
