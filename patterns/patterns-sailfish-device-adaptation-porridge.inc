@@ -74,9 +74,10 @@ Requires: zram
 # For GPS
 Requires: geoclue-provider-hybris
 
-# For FM radio on some QCOM devices
-#Requires: qt5-qtmultimedia-plugin-mediaservice-irisradio
-#Requires: jolla-mediaplayer-radio
+# For FM radio: the kernel exposes the MTK FM receiver as an Iris
+# compatible V4L2 radio device (CONFIG_MTK_FM_V4L2)
+Requires: qt5-qtmultimedia-plugin-mediaservice-irisradio
+Requires: jolla-mediaplayer-radio
 
 # NFC support
 # 1. binder plugin requires Android 8 or a newer base
