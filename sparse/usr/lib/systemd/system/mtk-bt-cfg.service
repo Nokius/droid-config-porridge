@@ -1,0 +1,14 @@
+[Unit]
+Description=Provide MTK BT address/radio config to the hci_stp driver
+DefaultDependencies=no
+After=local-fs.target
+Before=droid-hal-init.service
+
+[Service]
+Type=oneshot
+# hci_stp reads /data/BT.cfg (struct btradio_conf_data, 30 bytes). The
+# NVRAM BT_Addr record starts with the same layout.
+ExecStart=/bin/sh -c '[ -s /data/BT.cfg ] || [ ! -s /data/nvram/APCFG/APRDEB/BT_Addr ] || dd if=/data/nvram/APCFG/APRDEB/BT_Addr of=/data/BT.cfg bs=30 count=1'
+
+[Install]
+WantedBy=droid-hal-init.service
