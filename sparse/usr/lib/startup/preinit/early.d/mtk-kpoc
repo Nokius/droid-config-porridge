@@ -1,0 +1,20 @@
+#!/bin/sh
+# preinit early.d plugin: boot to ACT_DEAD in MediaTek power-off charging.
+#
+# With a charger attached to a switched-off device, MTK lk boots the kernel
+# in KPOC mode but does not add androidboot.mode=charger to the cmdline, so
+# get_bootstate can't see it. The kernel exports lk's boot mode instead
+# (8 = KERNEL_POWER_OFF_CHARGING_BOOT, 9 = LOW_POWER_OFF_CHARGING_BOOT).
+# Hand ACT_DEAD to preinit via its saved-bootstate file, which boot() uses
+# before asking get_bootstate.
+#
+# Leaving charger mode is done by the kernel: a power key press of 500 ms or
+# more reboots (lk then boots normally), unplugging the charger powers off.
+
+case "$(cat /sys/class/BOOT/BOOT/boot/boot_mode 2>/dev/null)" in
+    8|9)
+        [ -f /.preinit-saved_bootstate ] || echo ACT_DEAD > /.preinit-saved_bootstate
+        echo "MTK power-off charging, ACT_DEAD"
+        ;;
+esac
+exit 0
