@@ -1,0 +1,14 @@
+[Unit]
+Description=Power on MTK WiFi (wmtWifi)
+After=droid-hal-init.service
+Before=connman.service
+Conflicts=shutdown.target actdead.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/droid/enable-wifi.sh
+ExecStop=/usr/bin/droid/disable-wifi.sh
+
+[Install]
+WantedBy=multi-user.target
